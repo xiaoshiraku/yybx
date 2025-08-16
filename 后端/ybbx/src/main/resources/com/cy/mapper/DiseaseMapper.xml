@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cy.mapper.DiseaseMapper">
+<select id="selectDiseaseVo" resultType="com.cy.vo.DieaseVo">
+    select d.icd_code,d.disease_code,d.disease_name,d.disease_category,d.is_deleted,pd.dignose_class
+    from disease d left join patientdisease pd on d.icd_code = pd.icd_code
+    where pd.hospital_id = #{hospitalId}
+
+</select>
+</mapper>
